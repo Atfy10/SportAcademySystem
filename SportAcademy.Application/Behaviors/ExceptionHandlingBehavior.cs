@@ -341,39 +341,9 @@ namespace SportAcademy.Application.Behaviors
 
                 return CreateFailure<TResponse>(requestType, ex.Message, 409);
             }
-            catch (AttendanceWindowClosedException ex)
-            {
-                var requestType = request.GetType().Name;
-
-                _logger.LogWarning(ex,
-                    "Attendance window closed for {RequestType}. Message: {Message}",
-                    requestType,
-                    ex.Message);
-
-                return CreateFailure<TResponse>(requestType, ex.Message, 400);
-            }
-            catch (SessionNotScheduledException ex)
-            {
-                var requestType = request.GetType().Name;
-
-                _logger.LogWarning(ex,
-                    "Session not Scheduled for {RequestType}. Message: {Message}",
-                    requestType,
-                    ex.Message);
-
-                return CreateFailure<TResponse>(requestType, ex.Message, 400);
-            }
-            catch (ExcusedRequiresApprovalException ex)
-            {
-                var requestType = request.GetType().Name;
-
-                _logger.LogWarning(ex,
-                    "Excused status attempted directly for {RequestType}. Message: {Message}",
-                    requestType,
-                    ex.Message);
-
-                return CreateFailure<TResponse>(requestType, ex.Message, 400);
-            }
+            // AttendanceWindowClosedException, SessionNotScheduledException,
+            // ExcusedRequiresApprovalException and DuplicateExcuseRequestException are
+            // LocalizableExceptions now - handled (as 400, in the request's language) below.
             catch (TraineeGenderMismatchException ex)
             {
                 var requestType = request.GetType().Name;

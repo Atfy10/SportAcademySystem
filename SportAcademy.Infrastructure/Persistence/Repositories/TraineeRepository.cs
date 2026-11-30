@@ -38,6 +38,18 @@ namespace SportAcademy.Infrastructure.Persistence.Repositories
                 .OrderDescending()
                 .ToListAsync(cancellationToken: ct);
 
+        public async Task<Dictionary<int, string>> GetDisplayNamesAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default)
+        {
+            if (ids.Count == 0) return [];
+            var distinct = ids.Distinct().ToList();
+
+            return await _context.Trainees
+                .AsNoTracking()
+                .Where(t => distinct.Contains(t.Id))
+                .Select(t => new { t.Id, Name = t.FirstName + " " + t.LastName })
+                .ToDictionaryAsync(t => t.Id, t => t.Name, ct);
+        }
+
         public async Task<PagedData<TraineeOfSpecificDayDto>> GetAllTraineesOfSpecificDayAsync(
                 DateTime date,
                 PageRequest page,

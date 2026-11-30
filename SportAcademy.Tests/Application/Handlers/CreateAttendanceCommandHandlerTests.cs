@@ -73,20 +73,20 @@ public class CreateAttendanceCommandHandlerTests
     }
 
     [Theory]
-    [InlineData(2026, 9, 21, 17, 29, 59)] // one second before the session starts
-    [InlineData(2026, 9, 21, 9, 0, 0)]    // that morning
-    [InlineData(2026, 9, 22, 0, 0, 0)]    // midnight sharp: the window has closed
-    [InlineData(2026, 9, 22, 8, 0, 0)]    // next morning
-    [InlineData(2026, 9, 23, 17, 30, 0)]  // days later
+    [InlineData(2026, 9, 21, 17, 29, 59, "errors.attendance.notStarted")]   // one second before the session starts
+    [InlineData(2026, 9, 21, 9, 0, 0, "errors.attendance.notStarted")]      // that morning
+    [InlineData(2026, 9, 22, 0, 0, 0, "errors.attendance.windowClosed")]    // midnight sharp: the window has closed
+    [InlineData(2026, 9, 22, 8, 0, 0, "errors.attendance.windowClosed")]    // next morning
+    [InlineData(2026, 9, 23, 17, 30, 0, "errors.attendance.windowClosed")]  // days later
     public async Task Handle_OutsideTheWindow_ThrowsWindowClosedAndRecordsNothing(
-        int year, int month, int day, int hour, int minute, int second)
+        int year, int month, int day, int hour, int minute, int second, string expectedKey)
     {
         SetNow(new DateTime(year, month, day, hour, minute, second));
 
         var act = () => _handler.Handle(Mark(), CancellationToken.None);
 
-        await act.Should().ThrowAsync<AttendanceWindowClosedException>()
-            .WithMessage("*midnight*same day*");
+        (await act.Should().ThrowAsync<AttendanceWindowClosedException>())
+            .Which.MessageKey.Should().Be(expectedKey);
         _attendanceRepoMock.Verify(
             r => r.AddAsyncWithoutSave(It.IsAny<Attendance>(), It.IsAny<CancellationToken>()), Times.Never);
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);

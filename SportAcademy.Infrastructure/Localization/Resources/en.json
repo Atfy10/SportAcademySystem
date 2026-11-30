@@ -229,5 +229,19 @@
   "errors.event.ticketsTerminated": "This event has ended or was cancelled, so its tickets are closed for good and can't be changed.",
   "errors.event.ticketAlreadyUsed": "This ticket has already been used to get in, so it can't be changed.",
   "errors.event.endingWouldCloseTickets": "This event has {0} tickets issued. Moving it so it ends in the past would close them for good - check the date and time.",
-  "errors.event.endedTimesLocked": "This event has already ended, so its date and time can't be changed - its tickets are closed for good."
+  "errors.event.endedTimesLocked": "This event has already ended, so its date and time can't be changed - its tickets are closed for good.",
+  "errors.attendance.bulkInvalid": "Attendance wasn't saved: {0} of {1} trainee(s) need attention. Nothing was changed - fix the issues below and save again.",
+  "errors.attendance.duplicateTrainee": "{0} is listed more than once. Mark each trainee only once.",
+  "errors.attendance.excuseReasonRequired": "Enter a reason for {0}'s excuse.",
+  "errors.attendance.excuseReasonTooLong": "The excuse reason for {0} is too long - keep it to {1} characters or fewer.",
+  "errors.attendance.excusePending": "{0} already has an excuse request for this session waiting for approval.",
+  "errors.attendance.invalidCheckInTime": "The check-in time entered for {0} isn't a valid time.",
+  "errors.attendance.notEnrolled": "{0} is no longer enrolled in this group. Refresh the page to update the list.",
+  "errors.attendance.sessionNotFound": "This session no longer exists. Refresh the page and try again.",
+  "errors.attendance.sessionCompleted": "This session has already been completed, so its attendance can no longer be changed.",
+  "errors.attendance.sessionCancelled": "This session was cancelled, so attendance can't be recorded for it.",
+  "errors.attendance.notStarted": "This session hasn't started yet. You can record attendance once it starts.",
+  "errors.attendance.windowClosed": "Attendance for this session could only be recorded until midnight on the day it took place.",
+  "errors.attendance.excusedRequiresApproval": "Excused can't be set directly. Send an excuse request with a reason so an owner or admin can approve it.",
+  "errors.excuseRequest.duplicatePending": "This trainee already has an excuse request for this session waiting for approval."
 }

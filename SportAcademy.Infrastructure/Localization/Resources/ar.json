@@ -229,5 +229,19 @@
   "errors.event.ticketsTerminated": "انتهت هذه الفعالية أو أُلغيت، لذا أُغلقت تذاكرها نهائياً ولا يمكن تعديلها.",
   "errors.event.ticketAlreadyUsed": "استُخدمت هذه التذكرة للدخول بالفعل، لذا لا يمكن تعديلها.",
   "errors.event.endingWouldCloseTickets": "لهذه الفعالية {0} تذكرة صادرة. نقلها لتنتهي في الماضي سيغلق تذاكرها نهائياً، تحقق من التاريخ والوقت.",
-  "errors.event.endedTimesLocked": "انتهت هذه الفعالية بالفعل، لذا لا يمكن تغيير تاريخها ووقتها، فقد أُغلقت تذاكرها نهائياً."
+  "errors.event.endedTimesLocked": "انتهت هذه الفعالية بالفعل، لذا لا يمكن تغيير تاريخها ووقتها، فقد أُغلقت تذاكرها نهائياً.",
+  "errors.attendance.bulkInvalid": "لم يتم حفظ الحضور: {0} من أصل {1} متدرب يحتاجون إلى مراجعة. لم يتم تغيير أي شيء، صحّح المشكلات أدناه ثم احفظ مرة أخرى.",
+  "errors.attendance.duplicateTrainee": "المتدرب {0} مُدرج أكثر من مرة. سجّل حضور كل متدرب مرة واحدة فقط.",
+  "errors.attendance.excuseReasonRequired": "أدخل سبب العذر للمتدرب {0}.",
+  "errors.attendance.excuseReasonTooLong": "سبب العذر للمتدرب {0} طويل جداً، يجب ألا يتجاوز {1} حرفاً.",
+  "errors.attendance.excusePending": "لدى المتدرب {0} طلب عذر لهذه الحصة بانتظار الموافقة بالفعل.",
+  "errors.attendance.invalidCheckInTime": "وقت الحضور المُدخل للمتدرب {0} غير صالح.",
+  "errors.attendance.notEnrolled": "المتدرب {0} لم يعد مسجلاً في هذه المجموعة. حدّث الصفحة لتحديث القائمة.",
+  "errors.attendance.sessionNotFound": "هذه الحصة لم تعد موجودة. حدّث الصفحة وحاول مرة أخرى.",
+  "errors.attendance.sessionCompleted": "تم إنهاء هذه الحصة بالفعل، لذلك لم يعد بالإمكان تعديل الحضور فيها.",
+  "errors.attendance.sessionCancelled": "تم إلغاء هذه الحصة، لذلك لا يمكن تسجيل الحضور فيها.",
+  "errors.attendance.notStarted": "لم تبدأ هذه الحصة بعد. يمكنك تسجيل الحضور عند بدئها.",
+  "errors.attendance.windowClosed": "كان تسجيل الحضور لهذه الحصة متاحاً حتى منتصف الليل من يوم انعقادها فقط.",
+  "errors.attendance.excusedRequiresApproval": "لا يمكن تعيين «بعذر» مباشرة. أرسل طلب عذر مع ذكر السبب ليوافق عليه المالك أو المشرف.",
+  "errors.excuseRequest.duplicatePending": "لدى هذا المتدرب طلب عذر لهذه الحصة بانتظار الموافقة بالفعل."
 }

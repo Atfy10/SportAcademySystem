@@ -18,6 +18,8 @@ namespace SportAcademy.Application.Interfaces
         Task<int> GetTraineesCountOfSpecificDayAsync(DateTime date, CancellationToken cancellationToken = default);
         Task<int> CountAsync(CancellationToken cancellationToken = default);
         Task<List<int>> GetIdsAsync(CancellationToken ct = default);
+        /// <summary>"First Last" per trainee id, for user-facing messages. Unknown ids are absent.</summary>
+        Task<Dictionary<int, string>> GetDisplayNamesAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default);
         Task<int> GetActiveTraineesCount(CancellationToken cancellationToken = default);
         Task<PagedData<TraineeCardDto>> SearchAsync(string term, PageRequest page, int? sportId = null, string? status = null, string? sortBy = null, string? sortDir = null, CancellationToken ct = default);
         Task<PagedData<TraineeCardDto>> SearchByIdAsync(int id, PageRequest page, CancellationToken ct = default);
