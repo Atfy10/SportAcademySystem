@@ -64,7 +64,8 @@ namespace SportAcademy.Application.Commands.AttendanceCommands.CreateAttendance
             // end of that same day - not before it starts either, since there's nothing to attend
             // yet. See AttendanceWindow.
             if (!AttendanceWindow.IsOpen(tenantNow, timing.StartDateTime))
-                throw new AttendanceWindowClosedException(request.SessionOccurrenceId);
+                throw new AttendanceWindowClosedException(
+                    request.SessionOccurrenceId, notStartedYet: tenantNow < timing.StartDateTime);
 
             var groupId = timing.TraineeGroupId;
 
